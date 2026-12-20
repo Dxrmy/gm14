@@ -14,23 +14,23 @@ This repository serves as the **platform-agnostic core**: standard C++17 with cl
 
 | Subsystem | Progress Bar | Status | Coverage / Details |
 |---|---|---|---|
-| **`data.win` Chunk & Asset Parsing** | `[██████████]` 100% | **Complete** | All 24 chunks parsed (FORM, GEN8, OPTN, SOND, SPRT, BGND, SCPT, FONT, OBJT, ROOM, DAFL, TPAG, CODE, VARI, FUNC, STRG, TXTR, AUDO, PATH, ...) |
-| **Bytecode Virtual Machine** | `[█████████░]` 97% | **In Progress** | 891k ops across 6,272 code entries, stack machine, scopes, user script shadowing, collision event routing, dialogue state machine |
-| **Automated Unit Test Suite** | `[██████████]` 100% | **Complete** | **198 / 198 passing unit tests** across all core runtime subsystems, Flowey battle collision, and dialogue interact isolation |
-| **State Save / Load Core** | `[██████████]` 100% | **Complete** | Portable binary state format (`GM14STAT` v1), full memory serialization (globals, arrays, VARPTR, DS structures, persistent rooms, audio voices) |
-| **Graphics & Compositor** | `[█████████░]` 92% | **In Progress** | Origin-pivoted sprite rotations, CCW conventions, blend modes (`bm_add`), tile atlas UV mapping & depth layering |
-| **Path Traversal & Kinematics** | `[█████████░]` 95% | **In Progress** | `PATH` interpolation, entrance marker placement, directional heading calculation, path action handling |
-| **Audio & Music Mixer** | `[█████████░]` 95% | **In Progress** | Working realtime audio on PC (native Win32 WaveOut / Linux ALSA), multi-voice mixer, `stb_vorbis` decoding, GM `audio_*` and Undertale `caster_*` engines |
-| **Battle Engine & Menu Flow** | `[█████████░]` 90% | **In Progress** | Battle controller, FIGHT / ACT / ITEM / MERCY navigation, monster setup, damage computation, target cursors |
-| **Overworld & Dialog Engine** | `[█████████░]` 92% | **In Progress** | C-menu item/stat screens, multi-page typewriter text rendering (`OBJ_WRITER`), camera tracking, room transitions |
-| **Memory Budgets & Config (`gm14.ini`)** | `[██████████]` 100% | **Complete** | Explicit INI config with bounded LRU texture cache, bounded PCM audio budget, watchdog, and culling margins |
-| **Target & Emulator Parity** | `[█████████░]` 95% | **In Progress** | Win32 desktop runner (`gm14_runner.exe`), Steam deployment, Azahar / Citra 3DS emulation parity |
+| **`data.win` Chunk & Asset Parsing** | 100% | **Complete** | All 24 chunks parsed (FORM, GEN8, OPTN, SOND, SPRT, BGND, SCPT, FONT, OBJT, ROOM, DAFL, TPAG, CODE, VARI, FUNC, STRG, TXTR, AUDO, PATH, ...) |
+| **Bytecode Virtual Machine** | 97% | **In Progress** | 891k ops across 6,272 code entries, stack machine, scopes, user script shadowing, collision event routing, dialogue state machine |
+| **Automated Unit Test Suite** | 100% | **Complete** | **198 / 198 passing unit tests** across all core runtime subsystems, Flowey battle collision, and dialogue interact isolation |
+| **State Save / Load Core** | 100% | **Complete** | Portable binary state format (`GM14STAT` v1), full memory serialization (globals, arrays, VARPTR, DS structures, persistent rooms, audio voices) |
+| **Graphics & Compositor** | 92% | **In Progress** | Origin-pivoted sprite rotations, CCW conventions, blend modes (`bm_add`), tile atlas UV mapping & depth layering |
+| **Path Traversal & Kinematics** | 95% | **In Progress** | `PATH` interpolation, entrance marker placement, directional heading calculation, path action handling |
+| **Audio & Music Mixer** | 95% | **In Progress** | Working realtime audio on PC (native Win32 WaveOut / Linux ALSA), multi-voice mixer, `stb_vorbis` decoding, GM `audio_*` and Undertale `caster_*` engines |
+| **Battle Engine & Menu Flow** | 90% | **In Progress** | Battle controller, FIGHT / ACT / ITEM / MERCY navigation, monster setup, damage computation, target cursors |
+| **Overworld & Dialog Engine** | 92% | **In Progress** | C-menu item/stat screens, multi-page typewriter text rendering (`OBJ_WRITER`), camera tracking, room transitions |
+| **Memory Budgets & Config (`gm14.ini`)** | 100% | **Complete** | Explicit INI config with bounded LRU texture cache, bounded PCM audio budget, watchdog, and culling margins |
+| **Target & Emulator Parity** | 95% | **In Progress** | Win32 desktop runner (`gm14_runner.exe`), Steam deployment, Azahar / Citra 3DS emulation parity |
 
 ---
 
 ## Hardware & Target Profiles
 
-The engine architecture provides platform-tailored memory and performance profiles configurable via `gm14.ini`:
+The engine architecture provides per-platform memory and performance profiles configurable via `gm14.ini`:
 
 | Feature / Setting | Nintendo 3DS (Old) | Nintendo 3DS (New) | Low-End PC / Raspberry Pi | Desktop PC (x86_64) |
 |---|---|---|---|---|
@@ -235,7 +235,7 @@ unit tests          : 198 passed, 0 failed
 | `bunzip.cpp` / `bunzip.hpp` | Lightweight BZip2 decompression for compressed chunks |
 | `qoi.hpp` | QOI texture decoding header |
 | `gm14.ini.example` | Template engine configuration file |
-| `vm_tests.cpp` | Comprehensive 198-test unit test suite |
+| `vm_tests.cpp` | 198-test unit test suite |
 | `main_runner.cpp` | Interactive desktop runner |
 | `main_host.cpp` | PC driver: parse a `data.win`, print stats, render rooms to PNG |
 | `vm_host.cpp` | Headless VM driver: run a room for N frames, dump a frame |
